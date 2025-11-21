@@ -71,25 +71,19 @@
 
 			handleChange(e) {
 				const item = e.detail;
-				console.log('---------', item.unitId);
 				if (item.status === "UNITId") {
 					this.unitId = item.unitId;
 				}
 			},
 
 			adError(err) {
-
-				console.log('---------', err);
 				this.nextAction = "gdtError";
 			},
 
 			adLoad() {
-				console.log("悬浮广告加载成功");
+				this.nextAction = "gdtLoad";
 			},
-
-			adClose() {
-				console.log("悬浮广告关闭");
-			}
+			adClose() {}
 		}
 	};
 </script>

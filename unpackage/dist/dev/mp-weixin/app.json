@@ -1,0 +1,27 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "subPackages": [],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "uni-app",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F8F8F8"
+  },
+  "plugins": {
+    "zsPlugin": {
+      "version": "1.0.4",
+      "provider": "wxb65512e9f356d848"
+    }
+  },
+  "usingComponents": {
+    "plugin-banner": "plugin://zsPlugin/banner",
+    "plugin-insertscreen": "plugin://zsPlugin/insertScreen",
+    "plugin-fullscreen": "plugin://zsPlugin/fullScreen",
+    "plugin-floatingicon": "plugin://zsPlugin/floatingIcon",
+    "plugin-incentivevideo": "plugin://zsPlugin/incentiveVideo",
+    "plugin-video": "plugin://zsPlugin/videoAd",
+    "plugin-listad": "plugin://zsPlugin/listAd"
+  }
+}

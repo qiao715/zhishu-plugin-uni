@@ -1,7 +1,8 @@
 <template>
 	<view v-if="openId">
 		<plugin-insertscreen id="insertScreen" :adCode="adCode" :mediaCode="mediaCode" :openId="openId"
-			:action="nextAction" @change="handleChange" @insertScreenCallBack="insertScreenCallBack" />
+			:action="nextAction" @change="handleChange" @load="insertScreenLoad"
+			@insertScreenCallBack="insertScreenCallBack" />
 	</view>
 </template>
 
@@ -129,12 +130,15 @@
 			},
 
 			closeInsertScreen() {
+				this.nextAction = "onClose";
 				if (interstitialAd) {
 					interstitialAd.destroy();
 					interstitialAd = null;
-					this.nextAction = "onClose";
 				}
 			},
+			insertScreenLoad(e) {
+				this.triggerEvent('load', e.detail);
+			}
 		},
 
 		beforeUnmount() {

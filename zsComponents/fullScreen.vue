@@ -51,7 +51,6 @@
 			},
 
 			handleChange(e) {
-				console.log('handleChange-？？？');
 				const item = e.detail;
 				if (item.status === "UNITId") {
 					this.unitId = item.unitId;
@@ -59,20 +58,16 @@
 			},
 
 			adError() {
-				console.log('？？？');
 				this.nextAction = "gdtError";
 			},
 
-			openFull() {
-				console.log("全屏广告打开");
-			},
+			openFull() {},
 
 			adLoad() {
-				console.log("ad load")
+				this.nextAction = "gdtLoad";
+
 			},
-			adClose() {
-				console.log("ad close")
-			}
+			adClose() {}
 		}
 	};
 </script>

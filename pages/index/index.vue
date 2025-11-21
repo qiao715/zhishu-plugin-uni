@@ -1,23 +1,20 @@
 <template>
 	<view class="content">
-		<!-- Banner -->
-		<zsBanner adCode='AD202511060001' mediaCode="M202410100001" width="750" :openId="openid" />
-		<!-- 视频广告 -->
-		<zsVideo adCode="AD202411180001" mediaCode="M202410100001" width="750" :openId="openid" />
-		<!-- 插屏广告 -->
-		<zs-insertscreen v-if="insertScreenFlag" ref="insertScreen" adCode="AD202511060002" mediaCode="M202410100001"
-			:openId="openid" />
-		<!-- 列表广告 -->
-		<plugin-Listad adCode="AD202506300001" mediaCode="M202410100001" :openId="openid"
-			@listCallBack="listCallBack" />
+		<zs-banner :adCode="'AD202511060001'" :mediaCode="'M202502190001'" :openId="'123456'" :width="750">
+		</zs-banner>
+		<zs-video :adCode="'AD202411180001'" :mediaCode="'M202502190001'" :openId="'123456'">
+		</zs-video>
+		<zs-full-screen :adCode="'AD202504100001'" :mediaCode="'M202502190001'" :openId="'123456'">
+		</zs-full-screen>
+		<zs-floating-icon :adCode="'AD202410100004'" :mediaCode="'M202502190001'" :openId="'123456'">
+		</zs-floating-icon>
 
-		<!-- 全屏广告 -->
-		<zs-Fullscreen v-if="fullscreen" adCode="AD202504100001" mediaCode="M202410100001" :openId="openid" />
-		<!-- 激励视频 -->
-		<zs-IncentiveVideo v-if="incentiveVideo" adCode="AD202504100001" mediaCode="M202410100001" :openId="openid" />
-		<!-- 悬浮广告 -->
-		<zs-FloatingIcon adCode="AD202410100004" mediaCode="M202410100001" :openId="openid" />
-		<!--  -->
+		<plugin-Listad :adCode="'AD202506300001'" :mediaCode="'M202502190001'" @listCallBack="listCallBack"
+			:openId="'123456'">
+		</plugin-Listad>
+		<!-- 		<zs-incentive-video ref="incentiveVideo" :adCode="'AD202410100005'" :mediaCode="'M202502190001'"
+			:openId="'123456'">
+		</zs-incentive-video> -->
 		<button style="margin-top: 10rpx;" @click="insertScreenFlag=true" type="primary">开启插屏广告</button>
 		<button style="margin-top: 10rpx;" @click="fullscreen=true" type="primary">开启全屏广告</button>
 		<button style="margin-top: 10rpx;" @click="incentiveVideo=true" type="primary">开启激励视频</button>
@@ -27,23 +24,34 @@
 </template>
 
 <script>
-	import zsBanner from "../../zsComponents/banner.vue"
-	import zsVideo from "../../zsComponents/video.vue"
-	import zsInsertScreen from "../../zsComponents/insertScreen.vue"
-	import zsFullscreen from "../../zsComponents/fullScreen.vue"
-	import zsIncentiveVideo from "../../zsComponents/incentiveVideo.vue"
-	import zsFloatingIcon from "../../zsComponents/floatingIcon.vue"
+	// import zsBanner from "../../zsComponents/banner.vue"
+	// import zsVideo from "../../zsComponents/video.vue"
+	// import zsInsertScreen from "../../zsComponents/insertScreen.vue"
+	// import zsFullscreen from "../../zsComponents/fullScreen.vue"
+	// import zsIncentiveVideo from "../../zsComponents/incentiveVideo.vue"
+	// import zsFloatingIcon from "../../zsComponents/floatingIcon.vue"
+	import zsBanner from "@/zsComponents/banner.vue";
+	import zsVideo from "@/zsComponents/video.vue";
+	import zsFullScreen from "@/zsComponents/fullScreen.vue";
+	import zsFloatingIcon from "@/zsComponents/floatingIcon.vue";
+	import zsIncentiveVideo from "@/zsComponents/incentiveVideo.vue";
+
 	const plugin = requirePlugin("zsPlugin");
 
 	export default {
 
 		components: {
+			// zsBanner,
+			// zsVideo,
+			// zsInsertScreen,
+			// zsFullscreen,
+			// zsIncentiveVideo,
+			// zsFloatingIcon
 			zsBanner,
 			zsVideo,
-			zsInsertScreen,
-			zsFullscreen,
-			zsIncentiveVideo,
-			zsFloatingIcon
+			zsFullScreen,
+			zsFloatingIcon,
+			zsIncentiveVideo
 		},
 		data() {
 			return {

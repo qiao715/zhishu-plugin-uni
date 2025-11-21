@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "uni-app",
+  "usingComponents": {
+    "zs-banner": "/zsComponents/banner",
+    "zs-video": "/zsComponents/video",
+    "zs-full-screen": "/zsComponents/fullScreen",
+    "zs-floating-icon": "/zsComponents/floatingIcon",
+    "zs-incentive-video": "/zsComponents/incentiveVideo"
+  }
+}
